@@ -1,6 +1,13 @@
 - name: play level variables
   hosts: local
   connection: local # ansible is connecting to localhost
+#   - hosts: local tells Ansible which host or group to target.
+# - connection: local tells Ansible to execute tasks locally without using SSH.
+# ఇది గుర్తుపెట్టుకో:
+
+# hosts = ఎక్కడ execute చేయాలి?
+
+# connection = ఎలా connect అవ్వాలి?
   vars:
     COURSE: Ansible
     DURATION: 10HRS
