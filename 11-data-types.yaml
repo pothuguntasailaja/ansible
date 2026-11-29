@@ -16,7 +16,7 @@
   tasks:
   - name: print course info
     ansible.builtin.debug:
-       msgs: "course name: {{ course }}, duration: {{ duration }}, is it live?: {{ is_live }}, tools are: {{ tools }}, concepts are: {{ concepts }}"   
+      msgs: "course name: {{ course }}, duration: {{ duration }}, is it live?: {{ is_live }}, tools are: {{ tools }}, concepts are: {{ concepts }}"   
 
 
 
