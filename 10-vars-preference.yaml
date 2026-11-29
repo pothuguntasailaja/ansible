@@ -15,5 +15,12 @@
       NAME: from task level
     ansible.builtin.debug:
       msg: "Name: {{ NAME }}"
-      
-          
+
+
+
+# 1. args or command line
+# 2. from task level
+# 3. files
+# 4. prompt
+# 5. play level
+# 6. inventory         
