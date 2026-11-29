@@ -1,0 +1,14 @@
+- name: variables from files
+  hosts: local
+  connection: local # ansible is connecting to localhost
+  vars_prompt:
+  - name: username
+    prompt: what is your username?
+    private: false
+  - name: password
+    prompt: what is your password?  
+    private: true
+  tasks:
+  - name: print the message
+    ansible.builtin.debug:
+      msg: "Username is {{ username }}, Password is {{ password }} "
