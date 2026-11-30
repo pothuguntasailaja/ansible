@@ -5,4 +5,4 @@
   tasks:
   - name: facts
     ansible.builtin.debug:
-      msgs: "{{ ansible_facts }}"
+      msg: "{{ ansible_facts }}"
