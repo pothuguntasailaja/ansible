@@ -4,4 +4,7 @@
   tasks:
   - name: default variables
     ansible.builtin.debug:
-      msg: "hello, {{ name }}"
+      msg: "hello, {{ name  | default('sailu')}}"
+
+
+      # so it gives the undefined variables
