@@ -1,7 +1,8 @@
 - name: functions
   hosts: local
   connection: local
-  technologies: devops, linux, shell, ansible # string
+  vars:
+    technologies: devops, linux, shell, ansible # string
   tasks:
   - name: default variables
     ansible.builtin.debug:
