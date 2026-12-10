@@ -1,6 +1,7 @@
 - name: functions
   hosts: local
   connection: local
+  technologies: devops, linux, shell, ansible # string
   tasks:
   - name: default variables
     ansible.builtin.debug:
@@ -8,3 +9,7 @@
 
 
       # so it gives the undefined variables
+  
+  - name: convert to string to list
+    ansible.builtin.debug:
+      msg: "Technologies are: {{ technologies | split(',') }}"
