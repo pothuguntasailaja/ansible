@@ -3,9 +3,11 @@
   connection: local
   vars:
     technologies: devops, linux, shell, ansible # string
-  tags:
-     Application: payment
-     Environment: dev
+
+    # dictionary == map
+    tags:
+      Application: payment
+      Environment: dev
   tasks:
   - name: default variables
     ansible.builtin.debug:
