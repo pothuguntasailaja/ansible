@@ -3,6 +3,9 @@
   connection: local
   vars:
     technologies: devops, linux, shell, ansible # string
+  tags:
+    Application: payment
+    Environment: dev
   tasks:
   - name: default variables
     ansible.builtin.debug:
@@ -14,3 +17,8 @@
   - name: convert to string to list
     ansible.builtin.debug:
       msg: "Technologies are: {{ technologies | split(',') }}"
+
+
+  - name: convert map to list
+    ansible.builtin.debug:
+      msg: "Map converted to list: {{ tags | dict2items }}"
