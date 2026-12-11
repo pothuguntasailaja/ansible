@@ -3,6 +3,8 @@
   connection: local
   vars:
     technologies: devops, linux, shell, ansible # string
+    name: sailu
+    email: SAILU@GMAIL.COM
 
     # dictionary == map
     tags:
@@ -49,3 +51,11 @@
     ansible.builtin.copy:
       content: "{{ student_yaml | to_nice_json }}"
       dest: ./student-data.json
+
+  - name: convert uppercase
+    ansible.builtin.debug:
+      msg: "Uppercase: {{ name | upper }}"
+
+  - name: convert lowercase
+    ansible.builtin.debug:
+      msg: "Lowercase: {{ email | lower }}"
