@@ -36,3 +36,16 @@
     ansible.builtin.debug:
       msg: "List converted to map: {{ List_tags | items2dict }}"
 
+
+  - name: read yaml and take it into variable
+    ansible.builtin.set_fact:
+      student_yaml: "{{ lookup('file', 'student.yaml') | from_yaml }}"
+
+  - name: convert yaml to json
+    ansible.builtin.debug:
+      msg: "YAML converted to JSON: {{ student_yaml | to_json }}"   
+
+  - name: save json to file
+    ansible.builtin.copy:
+      content: "{{ student_yaml | to_nice_json }}"
+      dest: ./student-data.json
