@@ -75,9 +75,22 @@
 
 
   - name: redirect the output
-    ansible.builtin.command: ls -ltr 
+    ansible.builtin.command: ls -ltr >> /tmp/output.txt
     register: redirect_output
+    ignore_errors: true
 
   - name: print the redirect output  
     ansible.builtin.debug:
       msg: "Redirect output is: {{ redirect_output }}"
+
+  - name: redirect the output using shell
+    ansible.builtin.shell: ls -ltr >> /tmp/output.txt
+    register: redirect_output_shell
+    
+
+  - name: print the redirect output using shell
+    ansible.builtin.debug:
+      msg: "Redirect output using shell is: {{ redirect_output_shell }}"
+
+
+
