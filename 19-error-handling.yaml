@@ -12,4 +12,6 @@
     ansible.builtin.debug:
       msg: "User output is: {{ user_output }}"
 
-      
+  - name: create user
+    ansible.builtin.command: useradd roboshop
+    when: user_output.rc != 0
