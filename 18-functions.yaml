@@ -79,5 +79,5 @@
     register: redirect_output
 
   - name: print the redirect output  
-  ansible.builtin.debug:
+    ansible.builtin.debug:
       msg: "Redirect output is: {{ redirect_output }}"
