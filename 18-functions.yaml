@@ -77,7 +77,7 @@
   - name: redirect the output
     ansible.builtin.command: ls -ltr >> /tmp/output.txt
     register: redirect_output
-   
+    ignore_errors: true
 
   - name: print the redirect output  
     ansible.builtin.debug:
