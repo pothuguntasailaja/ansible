@@ -72,3 +72,12 @@
   - name: print the command output
     ansible.builtin.debug:
       msg: "Command output is: {{ command_output }}"
+
+
+  - name: redirect the output
+    ansible.builtin.command: ls -ltr > /tmp/output.txt
+    register: redirect_output
+
+  - name: print the redirect output  
+  ansible.builtin.debug:
+      msg: "Redirect output is: {{ redirect_output }}"
